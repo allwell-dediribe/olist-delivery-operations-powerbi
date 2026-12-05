@@ -105,6 +105,7 @@ The capstone brief required at least three related tables, a main table with fiv
 | Sellers | 3,095 | One row per seller, with location |
 | Products | 32,951 | One row per product, with category |
 | Product category translation | 73 | Portuguese to English category names (71 source rows plus 2 added) |
+| Brazil states lookup | 27 | State code, name, and region. Built for this project and verified against the official IBGE list |
 
 **Tables excluded:** Reviews, Payments, and Geolocation. They do not support the research questions, and dropping Geolocation reduces model memory load.
 
@@ -125,7 +126,8 @@ olist-delivery-operations-powerbi/
 │   │   ├── olist_customers_dataset.csv
 │   │   ├── olist_sellers_dataset.csv
 │   │   ├── olist_products_dataset.csv
-│   │   └── product_category_name_translation.csv
+│   │   ├── product_category_name_translation.csv
+│   │   └── brazil_states.csv
 │   └── data_dictionary.md            # Column definitions and key fields
 │
 ├── powerbi/
