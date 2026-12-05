@@ -225,7 +225,7 @@ Orders is the order-level table and Order_Items is the item-level fact table, wh
 ```mermaid
 erDiagram
     DATE ||--o{ ORDERS : "purchase date"
-    CUSTOMERS ||--o{ ORDERS : places
+    CUSTOMERS ||--|| ORDERS : "customer_id"
     ORDERS ||--o{ ORDER_ITEMS : contains
     SELLERS ||--o{ ORDER_ITEMS : fulfills
     PRODUCTS ||--o{ ORDER_ITEMS : describes
