@@ -240,7 +240,7 @@ erDiagram
 | Products | One row per product | English product category for seller peer benchmarks |
 | Date | One row per calendar date | Year and month slicing and time grouping |
 
-The model holds five active one-to-many relationships: Date to Orders, Customers to Orders, Orders to Order_Items, Sellers to Order_Items, and Products to Order_Items.
+The model holds five active relationships: Date to Orders, Orders to Order_Items, Sellers to Order_Items, and Products to Order_Items are one-to-many, and Customers to Orders is one-to-one. Full detail is in [docs/data_model.md](docs/data_model.md).
 
 ---
 
@@ -417,7 +417,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 | 2. Data sourcing | Selected the Olist multi-table dataset and scoped six source tables |
 | 3. Data inspection | Profiled row counts, keys, grain, and relationships |
 | 4. Data cleaning | Repaired lookups, flagged date anomalies, and reconciled totals in Power Query |
-| 5. Semantic modeling | Built the Date table and five one-to-many relationships |
+| 5. Semantic modeling | Built the Date table and five active relationships |
 | 6. DAX measures | Created KPI, baseline, benchmark, and handling-time measures |
 | 7. Dashboarding | Designed five pages with slicers, drill-through, and navigation |
 | 8. Analysis | Investigated reliability, geography, freight, and seller behavior |
@@ -453,7 +453,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 
 - Business problem framing and stakeholder-driven dashboard design
 - Data profiling, quality checks, and reconciliation in Power Query
-- Semantic modeling with grain-aware fact tables and one-to-many relationships
+- Semantic modeling with grain-aware fact tables, one-to-many and one-to-one relationships, and a marked Date table
 - DAX measures for rates, baselines, peer benchmarks, and stage durations
 - Interactive reporting with slicers, drill-through, and navigation
 - Supply chain and logistics analysis: delivery performance, freight cost, and seller performance
