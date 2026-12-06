@@ -280,27 +280,22 @@ The report holds five pages with a shared navigation panel, Year buttons, and a 
 
 ### Overview
 
-<!-- ADD IMAGE: Overview page, Year and Region at All -->
 ![Overview](Docs/Images/01_overview.png)
 
 ### Delivery Reliability
 
-<!-- ADD IMAGE: Delivery Reliability page -->
 ![Delivery Reliability](Docs/Images/02_delivery_reliability.png)
 
 ### Geography
 
-<!-- ADD IMAGE: Geography page -->
 ![Geography](Docs/Images/03_geography.png)
 
 ### Seller Performance
 
-<!-- ADD IMAGE: Seller Performance page -->
 ![Seller Performance](Docs/Images/04_seller_performance.png)
 
 ### Seller Detail
 
-<!-- ADD IMAGE: Seller Detail page opened through drill-through -->
 ![Seller Detail](Docs/Images/05_seller_detail.png)
 
 ### Drill-through demo
