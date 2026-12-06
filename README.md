@@ -309,8 +309,7 @@ The report holds five pages with a shared navigation panel, Year buttons, and a 
 
 ### 11.1 Delivery reliability
 
-<!-- ADD IMAGE: monthly late rate against baseline -->
-![Late rate by month](docs/images/finding_reliability.png)
+![Late rate by month](Docs/Images/finding_reliability.png)
 
 **Answer: the late rate is getting worse.** It rose each year while average lead time fell.
 
@@ -342,8 +341,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 
 ### 11.2 Geography and freight
 
-<!-- ADD IMAGE: late rate and freight share by region -->
-![Regional late rate and freight share](docs/images/finding_geography.png)
+![Regional late rate and freight share](Docs/Images/finding_geography.png)
 
 **Answer: wait time and freight cost rise with distance from the Southeast.** The Northeast is the weakest region on reliability and the second most expensive on freight.
 
@@ -364,8 +362,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 
 ### 11.3 Seller performance
 
-<!-- ADD IMAGE: seller review table and category late-rate chart -->
-![Seller review table and categories](docs/images/finding_sellers.png)
+![Seller review table and categories](Docs/Images/finding_sellers.png)
 
 **Answer: the review list flags 77 sellers across all years** (0 in 2016, 33 in 2017, 54 in 2018), but only a minimum-volume rule turns it into an actionable queue.
 
@@ -457,7 +454,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 ## 17. Author
 
 **Allwell Dediribe**
-Aspiring data analyst focused on operations and supply chain analytics.
+Data analyst focused on operations and supply chain analytics.
 
 - LinkedIn: [LINKEDIN_PROFILE_LINK](LINKEDIN_PROFILE_LINK)
 - GitHub: [GITHUB_PROFILE_LINK](GITHUB_PROFILE_LINK)
