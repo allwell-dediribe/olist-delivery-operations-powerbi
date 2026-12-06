@@ -202,14 +202,11 @@ The cleaning approach keeps every record and makes questionable data visible. Ra
 
 **Power Query screenshots**
 
-<!-- ADD IMAGE: Queries pane showing raw and clean queries -->
-![Raw and clean queries](docs/images/power_query_queries.png)
+![Raw and clean queries](Docs/Images/power_query_queries.png)
 
-<!-- ADD IMAGE: applied steps for the date_sequence_flag column -->
-![Date sequence flag steps](docs/images/power_query_date_flag.png)
+![Date sequence flag](Docs/Images/power_query_date_flag.png)
 
-<!-- ADD IMAGE: reconciliation checks (row counts, price and freight totals) -->
-![Reconciliation checks](docs/images/reconciliation_checks.png)
+![Reconciliation checks](Docs/Images/reconciliation_checks.png)
 
 ---
 
