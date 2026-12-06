@@ -217,7 +217,7 @@ Orders is the order-level table and Order_Items is the item-level fact table, wh
 ### Semantic model screenshot
 
 <!-- ADD IMAGE: Model view from Power BI Desktop showing all tables and relationships -->
-![Semantic model](docs/images/data_model.png)
+![Semantic model](Docs/Images/data_model.png)
 
 ### Relationship diagram
 
@@ -239,7 +239,7 @@ erDiagram
 | Products | One row per product | English product category for seller peer benchmarks |
 | Date | One row per calendar date | Year and month slicing and time grouping |
 
-The model holds five active relationships: Date to Orders, Orders to Order_Items, Sellers to Order_Items, and Products to Order_Items are one-to-many, and Customers to Orders is one-to-one. Full detail is in [docs/data_model.md](docs/data_model.md).
+The model holds five active relationships: Date to Orders, Orders to Order_Items, Sellers to Order_Items, and Products to Order_Items are one-to-many, and Customers to Orders is one-to-one. Full detail is in [Docs/data_model.md](Docs/data_model.md).
 
 ---
 
@@ -260,10 +260,9 @@ The model holds five active relationships: Date to Orders, Orders to Order_Items
 | Average Handling Time | Approval-to-carrier days where date_sequence_flag = OK | Isolates the seller dispatch stage from carrier transit |
 | Days Early | Estimated delivery date minus actual delivery date | Negative values mark late orders. Shown in the Seller Detail table |
 
-<!-- ADD IMAGE: Measures in the Data pane or DAX query view -->
-![DAX measures](docs/images/dax_measures.png)
+![DAX measures](Docs/Images/dax_measures.png)
 
-Full measure documentation: [docs/measures.md](docs/measures.md)
+Full measure documentation: [Docs/measures.md](Docs/measures.md)
 
 ---
 
@@ -282,32 +281,32 @@ The report holds five pages with a shared navigation panel, Year buttons, and a 
 ### Overview
 
 <!-- ADD IMAGE: Overview page, Year and Region at All -->
-![Overview](docs/images/01_overview.png)
+![Overview](Docs/Images/01_overview.png)
 
 ### Delivery Reliability
 
 <!-- ADD IMAGE: Delivery Reliability page -->
-![Delivery Reliability](docs/images/02_delivery_reliability.png)
+![Delivery Reliability](Docs/Images/02_delivery_reliability.png)
 
 ### Geography
 
 <!-- ADD IMAGE: Geography page -->
-![Geography](docs/images/03_geography.png)
+![Geography](Docs/Images/03_geography.png)
 
 ### Seller Performance
 
 <!-- ADD IMAGE: Seller Performance page -->
-![Seller Performance](docs/images/04_seller_performance.png)
+![Seller Performance](Docs/Images/04_seller_performance.png)
 
 ### Seller Detail
 
 <!-- ADD IMAGE: Seller Detail page opened through drill-through -->
-![Seller Detail](docs/images/05_seller_detail.png)
+![Seller Detail](Docs/Images/05_seller_detail.png)
 
 ### Drill-through demo
 
 <!-- ADD IMAGE: short GIF of selecting a seller and opening Seller Detail -->
-![Drill-through demo](docs/images/drillthrough_demo.gif)
+![Drill-through demo](Docs/Images/drillthrough_demo.gif)
 
 ---
 
