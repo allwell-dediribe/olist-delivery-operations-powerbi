@@ -1,6 +1,6 @@
 <p align="center">
-  <!-- ADD IMAGE: dashboard banner or Overview page screenshot -->
-  <img src="docs/images/banner.png" alt="Olist Delivery Operations Dashboard" width="100%">
+  
+  <img src="Docs/Images/banner.png" alt="Olist Delivery Operations Dashboard" width="100%">
 </p>
 
 # Olist Delivery Operations Analysis
