@@ -2,7 +2,7 @@
 
 Semantic model design for the Olist delivery operations report. The model holds six data tables and one measures table, joined by five active relationships that form a tree, so no two tables connect by more than one route.
 
-![Semantic model](Docs/Images/data_model.png)
+![Semantic model](Images/data_model.png)
 
 ---
 
@@ -107,5 +107,5 @@ After setting relationships, three tests confirmed the model passes filters corr
 
 ## 6. Related Documents
 
-- [Data cleaning log](Docs/data_cleaning_log.md)
-- [Measures](Docs/measures.md)
+- [Data cleaning log](data_cleaning_log.md)
+- [Measures](measures.md)
