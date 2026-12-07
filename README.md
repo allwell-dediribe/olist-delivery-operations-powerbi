@@ -10,7 +10,7 @@
 ![Power Query](https://img.shields.io/badge/Power_Query-2A9D8F)
 ![Domain](https://img.shields.io/badge/Domain-Supply_Chain-E76F51)
 
-[Live Dashboard](LIVE_DASHBOARD_LINK) | [Full Report](REPORT_LINK) | [Presentation](PRESENTATION_LINK) | [Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+[Live Dashboard](LIVE_DASHBOARD_LINK) | [Full Report](Power-Bi/Olist_Delivery_Operations.pbix) | [Presentation](Docs/Olist_Store_Delivery_Operations_Presentation.pptx) | [Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
 **End-to-end Power BI analysis of delivery reliability, regional freight cost, and seller performance across 99,441 e-commerce orders.**
 
@@ -431,8 +431,8 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 ## 15. How to Use This Repository
 
 1. Clone the repository: `git clone https://github.com/YOUR_USERNAME/olist-delivery-operations-powerbi.git`
-2. Open `powerbi/Olist_Delivery_Operations.pbix` in Power BI Desktop.
-3. If Power BI asks for the data location, open Transform data, then Data source settings, and point each query to the matching file in `data/raw/`.
+2. Open `Power-Bi/Olist_Delivery_Operations.pbix` in Power BI Desktop.
+3. If Power BI asks for the data location, open Transform data, then Data source settings, and point each query to the matching file in `Data/Raw/`.
 4. Select Refresh to reload the model.
 5. Use the navigation panel to move between pages. Select a seller on Seller Performance and use drill-through to open Seller Detail.
 
@@ -457,7 +457,7 @@ Data analyst focused on operations and supply chain analytics.
 
 - LinkedIn: [Allwell Dediribe](https://www.linkedin.com/in/allwell-dediribe-932439322)
 - GitHub: [allwell-dediribe](https://github.com/allwell-dediribe)
-- Email: [dediribeallwell@gmail.com](mailto:dediribeallwell@gmail.com)
+- Email: dediribeallwell@gmail.com
 
 ---
 
