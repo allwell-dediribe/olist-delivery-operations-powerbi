@@ -184,7 +184,7 @@ These measures drive the Seller Performance and Seller Detail pages.
 The same Late Rate measure, calculated for each seller. Late orders divided by delivered orders for that seller. Count distinct orders, not item rows. An order with items from two sellers or categories counts for each.
 
 ```dax
--- Paste your Seller Late Rate measure here if it is separate from Late Rate
+VAR SellerRate = [Late Rate]
 ```
 
 ### Category Benchmark Late Rate
@@ -192,7 +192,16 @@ The same Late Rate measure, calculated for each seller. Late orders divided by d
 Late orders divided by delivered orders across all sellers in the same category. The category group is the one in the filter context. Unknown is excluded because it mixes unrelated products.
 
 ```dax
--- Paste your Category Benchmark Late Rate measure here
+Category Benchmark Late Rate = 
+VAR SellerCategories =
+CALCULATETABLE (
+VALUES ( Products_Cleaned[product_category_name_english] ),
+CROSSFILTER ( Order_Items_Cleaned[product_id], Products_Cleaned[product_id], BOTH )
+)
+VAR KnownCategories =
+FILTER ( SellerCategories, Products_Cleaned[product_category_name_english] <> "Unknown" )
+RETURN
+CALCULATE ( [Late Rate], REMOVEFILTERS ( Sellers_Cleaned ), KnownCategories )
 ```
 
 ### Seller Gap
@@ -200,7 +209,11 @@ Late orders divided by delivered orders across all sellers in the same category.
 Seller Late Rate minus Category Benchmark Late Rate, in percentage points. A positive gap means the seller is late more often than peers.
 
 ```dax
--- Paste your Seller Gap measure here
+Seller Gap = 
+VAR SellerRate = [Late Rate]
+VAR Benchmark = [Category Benchmark Late Rate]
+RETURN
+IF ( ISBLANK ( SellerRate ) || ISBLANK ( Benchmark ), BLANK (), SellerRate - Benchmark )
 ```
 
 ### Review Flag
@@ -208,17 +221,22 @@ Seller Late Rate minus Category Benchmark Late Rate, in percentage points. A pos
 Returns 1 when the seller has at least N delivered orders and a gap above the margin. N is the minimum order count and the margin is the gap trigger.
 
 ```dax
--- Paste your Review Flag measure here
+Review Flag = 
+VAR MinOrders = 30
+VAR Margin = 0.05
+RETURN
+IF ( [Delivered Status Orders] >= MinOrders && [Seller Gap] > Margin, 1, 0 )
 ```
 
-<!-- Add the N and margin values you used, for example: N = ..., margin = ... percentage points -->
+N = 30, margin = 0.05 percentage points 
 
 ### Sellers on Review List
 
 Counts the sellers with a Review Flag of 1. Result 77 with all years and no minimum order filter.
 
 ```dax
--- Paste your Sellers on Review List measure here
+Sellers on Review List = 
+SUMX ( VALUES ( Sellers_Cleaned[seller_id] ), [Review Flag] )
 ```
 
 ### Minimum Orders Value
@@ -226,7 +244,7 @@ Counts the sellers with a Review Flag of 1. Result 77 with all years and no mini
 Reads the Min. Orders control and feeds N into the Review Flag.
 
 ```dax
--- Paste your Minimum Orders Value measure here
+Minimum Orders Value = SELECTEDVALUE('Minimum Orders'[Minimum Orders], 30)
 ```
 
 ### Average Handling Time
@@ -234,7 +252,11 @@ Reads the Min. Orders control and feeds N into the Review Flag.
 Average days from approval to carrier handover, for orders where date_sequence_flag is OK. Result 2.73 days.
 
 ```dax
--- Paste your Average Handling Time measure here
+Average Handling Time = 
+CALCULATE (
+AVERAGE ( Orders_Cleaned[handling_time_days] ),
+Orders_Cleaned[delivery_label] IN { "On Time", "Late" }
+)
 ```
 
 ---
