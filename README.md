@@ -455,7 +455,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 **Allwell Dediribe**
 Data analyst focused on operations and supply chain analytics.
 
-- LinkedIn: [Allwell%20Dediribe](www.linkedin.com/in/allwell-dediribe-932439322)
+- LinkedIn: [Allwell Dediribe](https://www.linkedin.com/in/allwell-dediribe-932439322)
 - GitHub: [allwell-dediribe](https://github.com/allwell-dediribe)
 - Email: [dediribeallwell@gmail.com](mailto:dediribeallwell@gmail.com)
 
