@@ -299,7 +299,6 @@ The report holds five pages with a shared navigation panel, Year buttons, and a 
 
 ### Drill-through demo
 
-<!-- ADD IMAGE: short GIF of selecting a seller and opening Seller Detail -->
 ![Drill-through demo](Docs/Images/drillthrough_demo.gif)
 
 ---
