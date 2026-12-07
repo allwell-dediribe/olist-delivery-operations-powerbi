@@ -119,8 +119,8 @@ olist-delivery-operations-powerbi/
 ├── README.md
 ├── LICENSE
 │
-├── data/
-│   ├── raw/                          # Source CSV files as downloaded
+├── Data/
+│   ├── Raw/                          # Source CSV files as downloaded
 │   │   ├── olist_orders_dataset.csv
 │   │   ├── olist_order_items_dataset.csv
 │   │   ├── olist_customers_dataset.csv
@@ -130,16 +130,16 @@ olist-delivery-operations-powerbi/
 │   │   └── brazil_states.csv
 │   └── data_dictionary.md            # Column definitions and key fields
 │
-├── powerbi/
+├── Power-Bi/
 │   └── Olist_Delivery_Operations.pbix
 │
-├── docs/
+├── Docs/
 │   ├── data_cleaning_log.md          # Cleaning decisions and reconciliation checks
 │   ├── data_model.md                 # Relationships, grain, and design notes
 │   ├── measures.md                   # DAX measure names, logic, and purpose
 │   ├── Olist_Store_Delivery_Operations_Analysis.docx
 │   ├── Olist_Delivery_Operations_Presentation.pptx
-│   └── images/
+│   └── Images/
 │       ├── banner.png
 │       ├── 01_overview.png
 │       ├── 02_delivery_reliability.png
@@ -156,7 +156,7 @@ olist-delivery-operations-powerbi/
 │       ├── finding_geography.png
 │       └── finding_sellers.png
 │
-└── findings/
+└── Findings/
     └── recommendations.md
 ```
 
@@ -429,7 +429,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 
 ## 15. How to Use This Repository
 
-1. Clone the repository: `git clone https://github.com/YOUR_USERNAME/olist-delivery-operations-powerbi.git`
+1. Clone the repository: `git clone https://github.com/allwell-dediribe/olist-delivery-operations-powerbi.git`
 2. Open `Power-Bi/Olist_Delivery_Operations.pbix` in Power BI Desktop.
 3. If Power BI asks for the data location, open Transform data, then Data source settings, and point each query to the matching file in `Data/Raw/`.
 4. Select Refresh to reload the model.
