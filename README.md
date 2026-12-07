@@ -10,7 +10,7 @@
 ![Power Query](https://img.shields.io/badge/Power_Query-2A9D8F)
 ![Domain](https://img.shields.io/badge/Domain-Supply_Chain-E76F51)
 
-[Live Dashboard](LIVE_DASHBOARD_LINK) | [Full Report](Power-Bi/Olist_Delivery_Operations.pbix) | [Presentation](Docs/Olist_Store_Delivery_Operations_Presentation.pptx) | [Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+[Live Dashboard](LIVE_DASHBOARD_LINK) | [Full Report](Power-Bi/Olist_Delivery_Operations.pbix) | [Presentation](Docs/Olist_Delivery_Operations_Presentation.pptx) | [Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
 **End-to-end Power BI analysis of delivery reliability, regional freight cost, and seller performance across 99,441 e-commerce orders.**
 
@@ -421,7 +421,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 | Power BI report | [Olist_Delivery_Operations.pbix](Power-Bi/Olist_Delivery_Operations.pbix) |
 | Live dashboard | [Power BI Service](LIVE_DASHBOARD_LINK) |
 | Written report | [Olist_Store_Delivery_Operations_Analysis.docx](Docs/Olist_Store_Delivery_Operations_Analysis.docx) |
-| Presentation | [Olist_Delivery_Operations_Presentation.pptx](Docs/Olist_Store_Delivery_Operations_Presentation.pptx) |
+| Presentation | [Olist_Delivery_Operations_Presentation.pptx](Docs/Olist_Delivery_Operations_Presentation.pptx) |
 | Cleaning log | [Docs/data_cleaning_log.md](Docs/data_cleaning_log.md) |
 | Measure documentation | [Docs/measures.md](Docs/measures.md) |
 | Data dictionary | [Data/data_dictionary.md](Data/data_dictionary.md) |
