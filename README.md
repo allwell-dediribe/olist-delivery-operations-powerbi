@@ -216,7 +216,6 @@ Orders is the order-level table and Order_Items is the item-level fact table, wh
 
 ### Semantic model screenshot
 
-<!-- ADD IMAGE: Model view from Power BI Desktop showing all tables and relationships -->
 ![Semantic model](Docs/Images/data_model.png)
 
 ### Relationship diagram
@@ -419,13 +418,13 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 
 | Deliverable | Link |
 |---|---|
-| Power BI report | [Olist_Delivery_Operations.pbix](POWERBI_FILE_LINK) |
+| Power BI report | [Olist_Delivery_Operations.pbix](Power-Bi/Olist_Delivery_Operations.pbix) |
 | Live dashboard | [Power BI Service](LIVE_DASHBOARD_LINK) |
-| Written report | [Olist_Store_Delivery_Operations_Analysis.docx](REPORT_LINK) |
-| Presentation | [Olist_Delivery_Operations_Presentation.pptx](PRESENTATION_LINK) |
-| Cleaning log | [docs/data_cleaning_log.md](docs/data_cleaning_log.md) |
-| Measure documentation | [docs/measures.md](docs/measures.md) |
-| Data dictionary | [data/data_dictionary.md](data/data_dictionary.md) |
+| Written report | [Olist_Store_Delivery_Operations_Analysis.docx](Docs/Olist_Store_Delivery_Operations_Analysis.docx) |
+| Presentation | [Olist_Delivery_Operations_Presentation.pptx](Docs/Olist_Store_Delivery_Operations_Presentation.pptx) |
+| Cleaning log | [docs/data_cleaning_log.md](Docs/data_cleaning_log.md) |
+| Measure documentation | [docs/measures.md](Docs/measures.md) |
+| Data dictionary | [data/data_dictionary.md](Data/data_dictionary.md) |
 
 ---
 
