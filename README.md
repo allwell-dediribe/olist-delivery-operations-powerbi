@@ -67,7 +67,8 @@ The capstone brief required at least three related tables, a main table with fiv
 | Average lead time (purchase to delivery) | 12.5 days |
 | Freight share of product price | 16.6% |
 | Distinct customers | 96,096 |
-| Sellers on the review list (all years) | 77 |
+| Sellers on the review list (25+ judged orders, 5+ extra late orders) | 72 |
+| Extra late orders from flagged sellers | about 808 (12.4% of late orders) |
 
 **Headline findings**
 
@@ -75,7 +76,7 @@ The capstone brief required at least three related tables, a main table with fiv
 - **Two spikes hit the network.** November 2017 reached about 12.5% after order volume rose 63% in one month. February and March 2018 reached 14.1% and 19.0% at normal volume and in every region.
 - **The Northeast carries a disproportionate burden.** It places 9.4% of orders and receives about 18% of late orders, which is roughly 530 more late orders than the baseline implies.
 - **Freight cost rises with distance.** Freight share runs from 13.8% in Sao Paulo to 28.5% in Roraima and grew each year from 14.9% to 17.0%.
-- **The seller review list needs a volume rule.** The top rows are sellers with a single order at 100% late.
+- **The seller review list needed two rules.** A volume rule of 25 judged orders removed single-order sellers at 100% late. A materiality rule of 5 extra late orders cut 277 qualifying sellers to 72. These 72 sellers explain about 808 extra late orders, or 12.4% of all late orders. Seller performance is a secondary driver compared with Northeast lanes and the early 2018 network event.
 
 ---
 
@@ -255,8 +256,12 @@ The model holds five active relationships: Date to Orders, Orders to Order_Items
 | Late Rate vs Baseline | Selected Late Rate minus Overall Late Rate | Measured in percentage points |
 | Seller Late Rate | Seller late orders / seller delivered orders | Counts distinct orders, since one order holds several item rows |
 | Category Benchmark | Late rate across sellers in the same category, Unknown excluded | Gives a fair peer comparison |
-| Seller Gap | Seller Late Rate minus Category Benchmark | Drives the seller review list |
-| Average Handling Time | Approval-to-carrier days where date_sequence_flag = OK | Isolates the seller dispatch stage from carrier transit |
+| Seller Gap | Seller Late Rate minus Category Benchmark | Ranks sellers against peers and feeds Extra Late Orders |
+| Meets Volume Rule | 1 when a seller has at least the Min. Orders value in judged orders, else 0 | Default is 25. Removes sellers whose late rates rest on small samples |
+| Extra Late Orders | Seller Gap multiplied by judged orders, for sellers above benchmark who pass the volume rule | Gross excess lateness. Sellers below benchmark are not netted off |
+| Extra Late Orders Total | Sum of Extra Late Orders across sellers | Correct total, since the Seller Gap total row reads zero by design |
+| Review List Count | Number of sellers with 5 or more Extra Late Orders | Drives the review-list card |
+| Flagged Extra Late Orders | Sum of Extra Late Orders for sellers on the review list | Shows how much excess lateness the list covers || Average Handling Time | Approval-to-carrier days where date_sequence_flag = OK | Isolates the seller dispatch stage from carrier transit |
 | Days Early | Estimated delivery date minus actual delivery date | Negative values mark late orders. Shown in the Seller Detail table |
 
 ![DAX measures](Docs/Images/dax_measures.png)
@@ -274,7 +279,7 @@ The report holds five pages with a shared navigation panel, Year buttons, and a 
 | Overview | Are orders arriving on time, and what does delivery cost? | KPI cards, monthly orders and late-rate combo chart, late rate by region, Year and Region slicers |
 | Delivery Reliability | Is the late rate improving, and which months need investigation? | Late rate, baseline, gap, and delivered-order cards, monthly line against baseline, months table |
 | Geography | Which states wait longest and pay the most freight? | Freight-share treemap, lead time versus freight share scatter, KPI cards |
-| Seller Performance | Which sellers are late more than their category peers? | Seller review table, category late-rate chart, review-list card, Min. Orders control |
+| Seller Performance | Which sellers are late more than their category peers? | Seller review table ranked by extra late orders, category late-rate chart, review-list card, Min. Orders control (default 25) |
 | Seller Detail | Why is this seller late, and in which categories? | Drill-through by seller, benchmark gap, handling time, order-level table with handling and transit days, Status slicer |
 
 ### Overview
@@ -362,14 +367,25 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 
 ![Seller review table and categories](Docs/Images/finding_sellers.png)
 
-**Answer: the review list flags 77 sellers across all years** (0 in 2016, 33 in 2017, 54 in 2018), but only a minimum-volume rule turns it into an actionable queue.
+**Answer: the review list flags 72 sellers, and they explain about 12% of late orders.** A seller qualifies with at least 25 judged orders and at least 5 extra late orders above its category benchmark. Extra late orders equal judged orders multiplied by the seller gap.
 
-- **Flagged sellers are spread evenly across regions.** Per 10,000 judged orders the counts are Southeast 8.2, South 10.1, Northeast 10.0, Central-West 10.7, and North 5.6. The Northeast problem comes from delivery lanes, not from a cluster of weak sellers.
-- **The ranking is dominated by single-order sellers.** The top rows in every view show one order at 100% late, which creates a seller gap of 90% to 97%.
-- **The aggregate gap reads near zero in every view.** The benchmark is built from the same orders, so the total-row gap is zero by design.
+- **The volume rule removes single-order noise.** The first version of the list ranked single-order sellers at 100% late at the top, with seller gaps of 90% to 97%. Sellers above benchmark fall as the minimum rises: 667 at 5 orders, 501 at 10, 372 at 15, 316 at 20, and 277 at 25. The count keeps falling, so 25 is a judgment call. It puts at least 25 orders behind every rate.
+- **The materiality rule keeps the sellers worth a call.** Requiring 5 or more extra late orders cuts the 277 sellers to 72. The 72 explain about 808 of the 1,185 extra late orders at a minimum of 25 orders. The 205 sellers dropped average under 2 extra late orders each.
+- **Seller lateness is a secondary driver.** The 1,185 extra late orders equal 18.1% of the 6,534 late orders. The 72 flagged sellers account for 12.4%, and the top 10 sellers account for 291, which is 36% of the flagged total. At a minimum of 5 orders the total rises to 1,571 (24.0%), but the added 386 come from small samples.
+- **Two kinds of seller lead the list.** Large sellers such as 4a3ca931 matter through volume. Mid-size sellers such as 06a2c3af and 88460e8e show the largest gaps and need a cause review first.
+
+| Seller (first 8 characters) | Judged orders | Extra late orders | Gap to peers |
+| --------------------------- | ------------- | ----------------- | ------------ |
+| 4a3ca931                    | 1,772         | about 46          | about 2.6 points |
+| 06a2c3af                    | 389           | about 45          | about 11.6 points |
+| 4869f7a5                    | 1,124         | about 39          | about 3.5 points |
+| 88460e8e                    | 246           | about 26          | about 10.6 points |
+| 7d13fca1                    | 558           | about 26          | about 4.7 points |
+
+- **Extra late orders are a gross figure.** They count sellers above benchmark and do not net off sellers below it. The Seller Gap total row reads zero by design, so use Extra Late Orders Total for totals.
+- **Sensitivity.** The review list holds 72 sellers at 5 extra late orders.
 - **Northeast-based sellers drive long-haul lateness.** In the Overview late rate by seller region, Northeast-based sellers rose from 5.1% in 2017 to 9.8% in 2018, the largest increase. They post the highest late rate for Central-West, North, South, and Southeast customers (9.9%, 11.1%, 11.4%, and 6.8%) and the lowest for Northeast customers (9.2%).
 - **Local fulfillment performs best.** Where own-region sellers appear, they post the lowest late rate in three of four views: Central-West 2.4%, South 3.6%, and Northeast 9.2%.
-- **Two kinds of delay appear in the order-level view.** Seller-held delays show 46 to 62 days of handling with 2 to 8 days of transit. Carrier-held delays show 33 to 47 transit days with 2 to 5 handling days.
 
 | Category | All years | 2017 | 2018 |
 |---|---|---|---|
@@ -387,8 +403,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 |---|---|---|---|
 | 1. Immediate | Run a Northeast lane review. Compare promised and actual dates by carrier and seller region for Northeast-bound orders, then reroute or reset promise dates | 12.7% late rate, about 18% of late orders from 9.4% of orders | Northeast late rate moving toward the 6.8% baseline |
 | 2. Immediate | Treat February and March 2018 as a network event. Split late orders into handling and transit days, week by week | 14.1% and 19.0% late at flat volume, in all regions | Named root cause and a guard against repeat |
-| 3. Immediate | Rebuild the seller review list. Set a minimum delivered-order threshold, rank by extra late orders (orders times gap), and add a handling versus transit split | Top rows are single-order sellers at 100% late | Short list of high-volume sellers with a named cause |
-| 4. Immediate | Recalibrate promised delivery dates by region | Lead time fell from 13.0 to 12.1 days while late rate rose from 5.6% to 7.7% | Late rate falls with lead time unchanged |
+| 3. Immediate | Work the seller review list in order of extra late orders. Start with the 10 sellers behind 291 extra late orders, and review mid-size sellers with large gaps first, such as 06a2c3af and 88460e8e. Add a handling versus transit split for each | 72 sellers pass 25 judged orders and 5 extra late orders. They explain about 808 extra late orders, 12.4% of all late orders | Extra late orders from the flagged list falling each quarter, with a named cause for each top 10 seller || 4. Immediate | Recalibrate promised delivery dates by region | Lead time fell from 13.0 to 12.1 days while late rate rose from 5.6% to 7.7% | Late rate falls with lead time unchanged |
 | 5. Near term | Build a November peak plan with added carrier capacity and promise buffers when weekly orders pass a set multiple of trend | November 2017 volume up 63%, late rate near 12.5% | Peak-month late rate within 2 points of baseline |
 | 6. Near term | Pilot a freight policy for North and Northeast customers, such as shipping thresholds or nearer fulfillment. Validate Roraima route and carrier data first | Freight is 21.7% to 22.7% of price against 15.1% in the Southeast and rising each year | Freight share and order volume in pilot states |
 | 7. Near term | Review packaging and carrier choice for audio, furniture_mattress_and_upholstery, home_comfort_2, and fashion_underwear_beach | Repeated high late rates, worse in 2018 | Category late rate against benchmark |
@@ -406,7 +421,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 | 3. Data inspection | Profiled row counts, keys, grain, and relationships |
 | 4. Data cleaning | Repaired lookups, flagged date anomalies, and reconciled totals in Power Query |
 | 5. Semantic modeling | Built the Date table and five active relationships |
-| 6. DAX measures | Created KPI, baseline, benchmark, and handling-time measures |
+| 6. DAX measures | Created KPI, baseline, benchmark, handling-time, and extra-late-order measures, with a volume rule and a materiality rule for the seller list |
 | 7. Dashboarding | Designed five pages with slicers, drill-through, and navigation |
 | 8. Analysis | Investigated reliability, geography, freight, and seller behavior |
 | 9. Communication | Wrote the report and built the stakeholder presentation |
@@ -445,6 +460,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 - Interactive reporting with slicers, drill-through, and navigation
 - Supply chain and logistics analysis: delivery performance, freight cost, and seller performance
 - Written and visual communication of findings to operations stakeholders
+- Sample-size controls for ranked lists: a volume rule, a materiality rule, and a sensitivity test
 
 ---
 
