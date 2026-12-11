@@ -259,6 +259,72 @@ Orders_Cleaned[delivery_label] IN { "On Time", "Late" }
 )
 ```
 
+## Seller review list measures
+
+The review list uses two rules. The volume rule keeps sellers with at least the Min. Orders value in judged orders. The default is 25. The materiality rule keeps sellers with 5 or more extra late orders.
+
+### Min Orders Selected
+
+Reads the Min. Orders slicer and falls back to 25 when nothing is selected.
+
+```dax
+Min Orders Selected =
+SELECTEDVALUE ( 'Min Orders'[Min Orders], 25 )
+```
+
+### Meets Volume Rule
+
+Returns 1 when a seller has enough judged orders for its late rate to carry meaning.
+
+```dax
+Meets Volume Rule =
+IF ( [Delivered Status Orders] >= [Min Orders Selected], 1, 0 )
+```
+
+### Extra Late Orders
+
+Seller Gap multiplied by judged orders, for sellers above their category benchmark who pass the volume rule. It measures excess lateness against peers.
+
+```dax
+Extra Late Orders =
+VAR Gap = [Seller Gap]
+RETURN
+IF ( [Meets Volume Rule] = 1 && Gap > 0, Gap * [Delivered Status Orders] )
+```
+
+### Extra Late Orders Total
+
+Sum of Extra Late Orders across sellers. Use it on cards and total rows, since the Seller Gap total reads zero by design.
+
+```dax
+Extra Late Orders Total =
+SUMX ( VALUES ( Sellers[seller_id] ), [Extra Late Orders] )
+```
+
+### Review List Count
+
+Number of sellers with 5 or more extra late orders.
+
+```dax
+Review List Count =
+SUMX ( VALUES ( Sellers[seller_id] ), IF ( [Extra Late Orders] >= 5, 1, 0 ) )
+```
+
+### Flagged Extra Late Orders
+
+Sum of Extra Late Orders for sellers on the review list.
+
+```dax
+Flagged Extra Late Orders =
+SUMX ( VALUES ( Sellers[seller_id] ), IF ( [Extra Late Orders] >= 5, [Extra Late Orders], 0 ) )
+```
+
+At a minimum of 25 orders the value is about 808, which is 12.4% of the 6,534 late orders. All qualifying sellers together hold 1,185.
+
+### Notes
+
+- Extra Late Orders is a gross figure. Sellers below benchmark are not netted off.
+- The materiality value of 5 is a judgment call. Counts at 3 and 10 are in the README sensitivity note.
 ---
 
 ## 6. Measures by Report Page
