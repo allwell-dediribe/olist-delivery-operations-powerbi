@@ -87,6 +87,10 @@ Question 1 groups orders by the month they were placed. The delivered and estima
 - Only six data tables load. Raw, test, translation, missing-categories, and brazil_states queries do not load.
 - All measures live in one table, All Measures, so they are easy to find.
 
+## Minimum Orders parameter table
+
+The Minimum Orders table feeds the Min Orders Value slicer. It is disconnected and holds no relationships, so the model still holds five active relationships. The Minimum Orders Value Selected measure reads its value and drives the volume rule for the seller review list.
+
 ---
 
 ## 5. Model Validation
