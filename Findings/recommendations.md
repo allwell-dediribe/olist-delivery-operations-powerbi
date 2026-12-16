@@ -165,4 +165,4 @@ Start with the mid-size sellers with large gaps, then add a handling versus tran
 | Sellers on the review list | Seller Performance | Sellers on Review List | 77 (before a minimum order rule) |
 | Average handling time | Seller Performance | Average Handling Time | 2.73 days |
 
-Definitions for each measure are in [Measures.md](../Docs/measures.md).
+Definitions for each measure are in [Measures](../Docs/measures.md).
