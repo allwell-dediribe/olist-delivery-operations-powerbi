@@ -2,7 +2,7 @@
 
 Actions for Olist operations, ranked by impact and urgency. Each recommendation links to the finding behind it and names a success measure you can track in the Power BI report.
 
-**Back to:** [Project README](../README.md) | [Data model](../docs/data_model.md) | [Measures](../docs/measures.md)
+**Back to:** [Project README](../README.md) | [Data model](../Docs/data_model.md) | [Measures](../Docs/measures.md)
 
 ---
 
@@ -165,4 +165,4 @@ Start with the mid-size sellers with large gaps, then add a handling versus tran
 | Sellers on the review list | Seller Performance | Sellers on Review List | 77 (before a minimum order rule) |
 | Average handling time | Seller Performance | Average Handling Time | 2.73 days |
 
-Definitions for each measure are in [docs/measures.md](../docs/measures.md).
+Definitions for each measure are in [docs/measures.md](../Docs/measures.md).
