@@ -82,7 +82,9 @@ The review list holds 72 sellers with at least 25 judged orders and at least 5 e
 | 88460e8ebdecbfecb5f9601833981930 | 246 | about 26 | about 10.6 points |
 | 7d13fca15225358621be4086e1eb0964 | 558 | about 26 | about 4.7 points |
 
-Start with the mid-size sellers with large gaps, then add a handling versus transit split for each seller. Success measure: extra late orders from the flagged list fall each quarter, with a named cause for each top 10 seller.
+Start with the mid-size sellers with large gaps, then add a handling versus transit split for each seller. 
+
+**Success measure.** Extra late orders from the flagged list fall each quarter, with a named cause for each top 10 seller.
 
 ### 4. Recalibrate promised delivery dates by region
 
