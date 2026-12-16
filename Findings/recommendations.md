@@ -70,16 +70,19 @@ Detail for each finding sits in the [README](../README.md#11-analysis-and-findin
 
 **Success measure.** A named root cause and an early-warning rule, such as a weekly late-rate alert above a set gap to baseline.
 
-### 3. Rebuild the seller review list
+### 3. Work the seller review list in order of extra late orders
 
-**Action.** Set a minimum delivered-order threshold and record it in the report. Rank sellers by extra late orders (delivered orders times the seller gap), not by late rate. Add a handling versus transit split to the seller detail view.
+The review list holds 72 sellers with at least 25 judged orders and at least 5 extra late orders. They explain about 808 extra late orders, which is 12.4% of all late orders. The top 10 sellers account for 291.
 
-**Why.**
-- The top rows in every view show sellers with one order at 100% late, which creates a gap of 90% to 97%. One late order should not put a seller on a review queue.
-- A seller with real volume, such as the 2016 seller with 12 orders at 16.7% against a 5.4% benchmark, is the case the list should surface.
-- Two delay types exist. Seller-held delays show 46 to 62 days of handling with 2 to 8 days of transit. Carrier-held delays show 33 to 47 transit days with 2 to 5 handling days. Seller coaching fits the first and carrier escalation fits the second.
+| Seller ID | Judged orders | Extra late orders | Gap to peers |
+| --------- | ------------- | ----------------- | ------------ |
+| 4a3ca9315b744ce9f8e9374361493884 | 1,772 | about 46 | about 2.6 points |
+| 06a2c3af7b3aee5d69171b0e14f0ee87 | 389 | about 45 | about 11.6 points |
+| 4869f7a5dfa277a7dca6462dcf3b52b2 | 1,124 | about 39 | about 3.5 points |
+| 88460e8ebdecbfecb5f9601833981930 | 246 | about 26 | about 10.6 points |
+| 7d13fca15225358621be4086e1eb0964 | 558 | about 26 | about 4.7 points |
 
-**Success measure.** A short list of high-volume sellers, each with a named cause (seller handling or carrier transit).
+Start with the mid-size sellers with large gaps, then add a handling versus transit split for each seller. Success measure: extra late orders from the flagged list fall each quarter, with a named cause for each top 10 seller.
 
 ### 4. Recalibrate promised delivery dates by region
 
