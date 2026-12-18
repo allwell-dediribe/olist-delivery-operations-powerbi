@@ -10,7 +10,7 @@
 ![Power Query](https://img.shields.io/badge/Power_Query-2A9D8F)
 ![Domain](https://img.shields.io/badge/Domain-Supply_Chain-E76F51)
 
-[Full Report](Power-Bi/Olist_Delivery_Operations.pbix) | [Presentation](Docs/Olist_Delivery_Operations_Presentation.pptx) | [Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+[Full Report](Docs/Olist_Delivery_Operations_Analysis.docx) | [Presentation](Docs/Olist_Delivery_Operations_Presentation.pptx) | [Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
 **End-to-end Power BI analysis of delivery reliability, regional freight cost, and seller performance across 99,441 e-commerce orders.**
 
@@ -417,7 +417,7 @@ November 2017 followed a volume surge. February and March 2018 did not: orders h
 | Phase | Activity |
 |---|---|
 | 1. Business understanding | Defined stakeholders, decisions, and research questions |
-| 2. Data sourcing | Selected the Olist multi-table dataset and scoped six source tables |
+| 2. Data sourcing | Selected the Olist multi-table dataset and scoped seven source tables |
 | 3. Data inspection | Profiled row counts, keys, grain, and relationships |
 | 4. Data cleaning | Repaired lookups, flagged date anomalies, and reconciled totals in Power Query |
 | 5. Semantic modeling | Built the Date table and five active relationships |
